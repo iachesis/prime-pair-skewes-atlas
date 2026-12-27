@@ -29,7 +29,7 @@ def check_table(pages, triples):
             if line.startswith('d ='):
                 break
             row = triples[done:done + 3]
-            expected = ''.join(f"{d}{'*' if d < 10 else ''}{p}{k}" for d, p, k in row)
+            expected = ''.join(f"{d}{'*' if d < 10 else '†' if d <= 126 else ''}{p}{k}" for d, p, k in row)
             if not row or line.replace(' ', '') != expected:
                 raise ValueError(f'printed table differs from the saved triples: {line}')
             done += len(row)
@@ -60,7 +60,7 @@ def verify(pdf):
     if (set(re.findall(r'[\w-]+\.csv\b', body)) != {'atlas.csv'}
             or re.findall(r'[\w-]+\.csv\b', disclosure) != ['results.csv']):
         raise ValueError('unexpected data reference')
-    for term in ('even gaps from 2 to 1000', 'all 500', '496 unstarred rows', 'crossing.table_sound',
+    for term in ('even gaps from 2 to 1000', 'all 500', '496 rows without an asterisk', '437 are new', 'a403210', 'aiyash', 'version 2', 'crossing.table_sound',
                  'crossing.controls_sound', '31 native equalities', 'theorem 2.1 (first crossings)',
                  'proposition 3.1 (reduction to pair events)', 'reproducibility and availability',
                  'and claude for an independent numerical check.', 'table 4 on pp. 6–9',
@@ -74,10 +74,10 @@ def verify(pdf):
         raise ValueError('missing comparisons in section 1')
     refs = text.partition('References')[2].partition('Table 4.')[0]
     authors = re.findall(r'^\s*\d+\.\s+([^,\n]*)', refs, re.MULTILINE)
-    if len(authors) != 11 or not all(name and name[0].isalpha() for name in authors):
+    if len(authors) != 12 or not all(name and name[0].isalpha() for name in authors):
         raise ValueError('missing author in references')
-    if authors[6:8] != ['Oleksandr Ozeran', 'Oleksandr Ozeran']:
-        raise ValueError('expected the full author name in references 7 and 8')
+    if authors[7:9] != ['Oleksandr Ozeran', 'Oleksandr Ozeran']:
+        raise ValueError('expected the full author name in references 8 and 9')
     for label, divisor in [('All distances', 1), ('Multiples of 3', 3)]:
         line = next(s.strip() for s in pages[1].splitlines() if s.strip().startswith(label))
         expected = [sum(d % divisor == 0 and p <= 10**i for d, p, k in triples) for i in range(4, 13)]

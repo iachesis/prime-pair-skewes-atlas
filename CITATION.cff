@@ -1,13 +1,14 @@
 cff-version: 1.2.0
 message: "Please cite this work if you use the proof or the data."
 type: software
+version: "2"
 title: "An atlas of first Hardy–Littlewood crossings for prime pairs at even gaps from 2 to 1000"
 authors:
   - family-names: Ozeran
     given-names: Oleksandr
     orcid: "https://orcid.org/0009-0007-6054-4228"
     email: "oleksandr.ozeran@gmail.com"
-doi: "10.5281/zenodo.25691849"
+doi: "10.5281/zenodo.25694796"
 license:
   - BSD-3-Clause
   - CC-BY-4.0

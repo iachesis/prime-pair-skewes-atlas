@@ -1,5 +1,5 @@
 \def\JournalEdition{0}
-\def\RecordNumber{25691849}
+\def\RecordNumber{25694796}
 \def\RunningTitle{First crossings for prime pairs}
 \def\PaperTitle{An atlas of first Hardy--Littlewood crossings\\for prime pairs at even gaps from 2 to 1000}
 \def\PaperPDFTitle{An atlas of first Hardy--Littlewood crossings for prime pairs at even gaps from 2 to 1000}
@@ -12,11 +12,16 @@
   \renewcommand{\AvailabilityLink}{\par\smallskip\noindent\textit{Zenodo DOI}\quad To be assigned\par}
 \fi
 
+\thanks{\textit{Version 2.} We searched the literature on 26 December 2026. OEIS sequence
+A403210 \cite{aiyash}, submitted on 4 December, was approved later that day. Version 1,
+published on 27 December, did not cite it and called all 496 values from $d=10$ on new.
+This version corrects that. The values and the proofs have not changed.}
+
 \begin{document}
 \SeriesTitle{For the 500 even distances from 2 to 1000 we tabulate the first lower
 prime at which the pair count exceeds the Hardy--Littlewood estimate
-and the inclusive count there. Four values were known. To the best of
-our knowledge, 496 are new. We describe the Lean proofs. Fitting all 500
+and the inclusive count there. Of these values, 63 were known,
+59 of them only from a recent OEIS entry. To the best of our knowledge, 437 are new. We describe the Lean proofs. Fitting all 500
 entries and adjusting for the singular series and distance, we find
 the geometric mean crossing location is 2.237 times as
 large for distances congruent to 2 or 3 modulo 5 as for 1 or 4.
@@ -72,9 +77,13 @@ For every such triple,
 \end{equation}
 \end{theorem}
 
-Asterisks mark the four previously known
-values at $d=2,4,6,8$. The smallest $p_d$ is $6\,053$ at $d=26$ and the
-largest is $349\,018\,493\,647$ at $d=6$. Among the 496 new entries the
+Asterisks mark the four values known from earlier publications, at $d=2,4,6,8$.
+Daggers mark the 59 values from $d=10$ to 126. They also appear in OEIS
+sequence A403210 \cite{aiyash} by Aiyash, whose entry reports a certification
+in interval arithmetic. We found them independently and prove them here
+in Lean. To the best of our knowledge, the 437 values from $d=128$ to
+1000 are new. The smallest $p_d$ is $6\,053$ at $d=26$ and the
+largest is $349\,018\,493\,647$ at $d=6$. Among the 437 new values the
 largest is $87\,381\,199\,643$ at $d=954$, with $k_d=404\,299\,722$.
 Table~\ref{cumulative} includes all 500 distances. We make no assertion
 of a crossing at every even distance, or of any later sign change.
@@ -96,7 +105,7 @@ Multiples of 3 & 0 & 4 & 45 & 112 & 144 & 157 & 163 & 165 & 166\\
 
 \begin{proof}[Proof of Theorem~\ref{thm:atlas}]
 The Lean 4.33.1 theorem \code{Crossing.table\_sound} covers only
-the 496 unstarred rows in Table~\ref{atlas}. For each it proves \eqref{claim}.
+the 496 rows without an asterisk in Table~\ref{atlas}. For each it proves \eqref{claim}.
 It also proves that the first coordinates are exactly $10+2i$ for
 $0\le i<496$, in that order. This last check excludes omissions and
 duplicates. The theorem uses the infinite product and the real integral.
@@ -152,7 +161,7 @@ combined a byte sieve with the secant and Arb intervals. A lower line
 above the final count throughout a block clears that block. Near the
 boundary the searches inspect individual events, using interval
 evaluation whenever the line alone is inconclusive. Both searches
-agreed on $(p_d,k_d)$ for all 496 new entries.
+agreed on $(p_d,k_d)$ for all 496 distances from 10 to 1000.
 
 The first search used an enclosure of $4\Ctp$ from \cite{six} and
 evaluated the change in $\operatorname{Ei}(\log x)-x/\log x$ at 128 bits.
@@ -343,9 +352,9 @@ and leaves the actual size of the prime race at each modulus open.
 \section{Reproducibility and availability}\label{sec:reproduce}
 
 The file \path{atlas.csv} gives all 500 rows with columns $d,p,k$,
-\code{source} and \code{proof}. The last two columns identify the
-source of each value and the corresponding Lean proof. The four
-starred rows have separate proofs as described in Section~\ref{sec:formal}.
+\code{source} and \code{proof}. The last two give
+the source and the Lean proof. The four
+starred rows have separate proofs (Section~\ref{sec:formal}).
 
 \AvailabilityLink
 
@@ -368,7 +377,7 @@ The mean test uses NumPy PCG64 with seed 20261227, permuting the
 \noindent\textbf{AI assistance disclosure.} The author designed and directed
 this study, using OpenAI Codex for computation, proof development and
 drafting, and Claude for an independent numerical check. Claude recomputed
-all 496 new rows with a separate C++ program and obtained the same
+all 496 rows from $d=10$ on with a separate C++ program and obtained the same
 \path{results.csv}. A separate Codex session reviewed the calculations
 and the certificate checker.
 

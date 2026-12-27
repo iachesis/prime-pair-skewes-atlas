@@ -8,8 +8,8 @@ no need to run `lake update`.
 
 ## Check the saved results
 
-These commands run no search and no Lean. The first joins the 496 new
-rows to the four earlier ones and writes `evidence/atlas.csv`. The second
+These commands run no search and no Lean. The first joins the 496
+rows for gaps 10 to 1000 to the four earlier ones and writes `evidence/atlas.csv`. The second
 writes the Lean input `Crossing/Data.lean`. Both files should come out
 unchanged. The third tests that malformed search results are rejected.
 
@@ -52,7 +52,7 @@ lake build +Replay.Tests
 ```
 
 `Crossing.Controls` checks gaps 2, 4 and 8 and rejects nine wrong inputs.
-`Crossing.Short` checks the 55 new rows with `p` up to 100,000.
+`Crossing.Short` checks the 55 rows from gap 10 on with `p` up to 100,000.
 `Replay.Tests` compares split and unsplit scans on small cases.
 
 The remaining rows need many hours. Build them one target at a time in

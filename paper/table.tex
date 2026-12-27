@@ -19,6 +19,8 @@
   {
     \seq_put_right:Nn \l_atlas_rows_seq
       { #1 \int_compare:nNnT {#1} < {10} {\rlap{\textsuperscript{*}}}
+             \bool_lazy_and:nnT { \int_compare_p:nNn {#1} > {8} } { \int_compare_p:nNn {#1} < {128} }
+               {\rlap{\textsuperscript{\textdagger}}}
         & $\atlas_number:n {#2}$ & $\atlas_number:n {#3}$ }
   }
 \ior_open:Nn \l_atlas_file_ior {../evidence/atlas.csv}
@@ -66,8 +68,8 @@
 \begin{table}[H]
 \centering
 \caption{First lower prime $p_d$ and inclusive count $k_d$ by even distance $d$ from 2 to 1000.
-Read each row from left to right. Asterisks mark the four previously known values.}\label{atlas}
-\AtlasRows{1}{23}
+Read each row from left to right. Asterisks and daggers are explained below.}\label{atlas}
+\AtlasRows{1}{20}
 \par\medskip
 \begin{minipage}{\linewidth}\small
 \gapnote{2}{Known from Wolf \cite{wolf} and T\'oth \cite{toth}. Verified here in Lean by \code{Crossing.controls\_sound}.}
@@ -76,19 +78,20 @@ Read each row from left to right. Asterisks mark the four previously known value
   \earlierproof{6}}
 \gapnote{8}{Ozeran \cite{eight}, \RefDOI{10.5281/zenodo.25645765}, gives the Lean proof. Verified again here in Lean.
   \earlierproof{8}}
+\smallskip\noindent
+  $10\le d\le126$\textsuperscript{\textdagger}\quad Also in OEIS A403210 by Aiyash \cite{aiyash}, found here independently. Proved here in Lean.\par
 \end{minipage}
 \end{table}
 
 \makeatletter
-\newcommand{\AtlasContinuation}[1]{%
+\newcommand{\AtlasContinuation}[2][]{%
   \clearpage
   \begin{table}[H]
   \centering
-  \@makecaption{\tablename~\thetable}{First lower prime and inclusive count (continued). Read each row from left to right.}
-  \AtlasRows{#1}{48}
+  \@makecaption{\tablename~\thetable}{First lower prime and inclusive count (continued). Read each row from left to right.}#1
+  \AtlasRows{#2}{49}
   \end{table}}
 \makeatother
-\AtlasContinuation{70}
-\AtlasContinuation{214}
-\AtlasContinuation{358}
-\phantomsection\label{lastpage}
+\AtlasContinuation{61}
+\AtlasContinuation{208}
+\AtlasContinuation[\label{lastpage}]{355}

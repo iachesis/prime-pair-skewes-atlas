@@ -2,8 +2,16 @@
 
 For each even gap from 2 to 1000, the atlas gives the first prime at which
 the count of prime pairs exceeds the Hardy–Littlewood estimate, and the
-count there. It has **500 rows**. Gaps 2, 4, 6 and 8 were known before.
-The other **496** are new, to the best of our knowledge.
+count there. It has **500 rows**. Gaps 2, 4, 6 and 8 were known from
+earlier publications. The 59 values for gaps 10 to 126 are also in OEIS
+sequence [A403210](https://oeis.org/A403210) by Matthew Aiyash. We found
+them independently and prove them here in Lean. The other **437**, for
+gaps 128 to 1000, are new, to the best of our knowledge.
+
+This is version 2. Our literature search was made on 26 December 2026,
+and A403210, submitted on 4 December, was approved later that day.
+Version 1 did not cite it and called all 496 values from gap 10 on new.
+The values and the proofs have not changed.
 
 The [paper](paper/atlas.pdf) describes the results and the proofs. The
 table is in [atlas.csv](evidence/atlas.csv).
@@ -41,7 +49,7 @@ Each row of [atlas.csv](evidence/atlas.csv) has five columns.
 | `proof` | the Lean theorem that covers the row |
 
 The smallest `p` is 6,053, at gap 26. The largest is 349,018,493,647,
-at gap 6. Among the new rows the largest is 87,381,199,643, at gap 954.
+at gap 6. Among the 437 new values the largest is 87,381,199,643, at gap 954.
 
 ## The result in Lean
 
@@ -53,7 +61,7 @@ Crossing.table_sound :
     Gap6.IsFirstRealCrossing row.1 row.2.p
 ```
 
-The theorem covers the [496 new rows](Crossing/Data.lean). It proves that
+The theorem covers the [496 rows for gaps 10 to 1000](Crossing/Data.lean). It proves that
 the gaps are exactly 10, 12, …, 1000 and that, for each row, both members
 of the pair are prime, the count is exact and no real cutoff from 2 up to
 `p` gives a positive discrepancy.
@@ -83,7 +91,7 @@ lists the names.
 ## Independent numerical calculation
 
 Two [separate searches](audit/README.md) found the same prime and the same
-count for all 496 new rows. They use different sieves, different interval
+count for all 496 gaps from 10 to 1000. They use different sieves, different interval
 libraries and different bounds. Their results supply the rows that Lean
 then checks against its own definitions.
 
@@ -106,7 +114,7 @@ Oleksandr Ozeran
 See [CITATION.cff](CITATION.cff) for citation details.
 
 The paper has DOI
-[10.5281/zenodo.25691849](https://doi.org/10.5281/zenodo.25691849).
+[10.5281/zenodo.25694796](https://doi.org/10.5281/zenodo.25694796).
 The papers on gaps six and eight have DOIs
 [10.5281/zenodo.25645790](https://doi.org/10.5281/zenodo.25645790) and
 [10.5281/zenodo.25645765](https://doi.org/10.5281/zenodo.25645765).

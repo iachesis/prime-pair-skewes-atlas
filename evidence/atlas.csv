@@ -3,65 +3,65 @@ d,p,k,source,proof
 4,5206837,33480,Tóth (arXiv:1910.02636),Crossing.controls_sound
 6,349018493647,1416008996,Ozeran (10.5281/zenodo.25645790) and BlockSavvy (https://github.com/elder-plinius/V3R1T4S/pull/1244),10.5281/zenodo.25645790 (Gap6.gap6_first_crossing_with_count and Gap6.gap6_first_real_crossing)
 8,42743,640,Ozeran (10.5281/zenodo.25645765),10.5281/zenodo.25645765 (Gap8.gap8_first_crossing_with_count and Gap8.gap8_first_real_crossing) and Crossing.controls_sound
-10,5206417,44636,Ozeran (this atlas),Crossing.table_sound
-12,5331581,68334,Ozeran (this atlas),Crossing.table_sound
-14,23819,490,Ozeran (this atlas),Crossing.table_sound
-16,342373,3386,Ozeran (this atlas),Crossing.table_sound
-18,142049,3309,Ozeran (this atlas),Crossing.table_sound
-20,1047701,11436,Ozeran (this atlas),Crossing.table_sound
-22,713389,6910,Ozeran (this atlas),Crossing.table_sound
-24,125687,2999,Ozeran (this atlas),Crossing.table_sound
-26,6053,164,Ozeran (this atlas),Crossing.table_sound
-28,37591,695,Ozeran (this atlas),Crossing.table_sound
-30,81047,2818,Ozeran (this atlas),Crossing.table_sound
-32,425879,4053,Ozeran (this atlas),Crossing.table_sound
-34,153499,1879,Ozeran (this atlas),Crossing.table_sound
-36,854443,14460,Ozeran (this atlas),Crossing.table_sound
-38,832709,7492,Ozeran (this atlas),Crossing.table_sound
-40,534007,6517,Ozeran (this atlas),Crossing.table_sound
-42,695369,14610,Ozeran (this atlas),Crossing.table_sound
-44,15263,325,Ozeran (this atlas),Crossing.table_sound
-46,72997,1019,Ozeran (this atlas),Crossing.table_sound
-48,180289,4012,Ozeran (this atlas),Crossing.table_sound
-50,677057,7938,Ozeran (this atlas),Crossing.table_sound
-52,2688979,20759,Ozeran (this atlas),Crossing.table_sound
-54,2159947,31592,Ozeran (this atlas),Crossing.table_sound
-56,8150929151,27320234,Ozeran (this atlas),Crossing.table_sound
-58,929113,8043,Ozeran (this atlas),Crossing.table_sound
-60,67919881,834769,Ozeran (this atlas),Crossing.table_sound
-62,73721,1014,Ozeran (this atlas),Crossing.table_sound
-64,29599,482,Ozeran (this atlas),Crossing.table_sound
-66,95947,2685,Ozeran (this atlas),Crossing.table_sound
-68,351053,3687,Ozeran (this atlas),Crossing.table_sound
-70,1399813,17511,Ozeran (this atlas),Crossing.table_sound
-72,3721901,50221,Ozeran (this atlas),Crossing.table_sound
-74,59399,851,Ozeran (this atlas),Crossing.table_sound
-76,216157,2461,Ozeran (this atlas),Crossing.table_sound
-78,2088419,33494,Ozeran (this atlas),Crossing.table_sound
-80,4789667,41552,Ozeran (this atlas),Crossing.table_sound
-82,624727,5711,Ozeran (this atlas),Crossing.table_sound
-84,1996345459,15308410,Ozeran (this atlas),Crossing.table_sound
-86,320303,3284,Ozeran (this atlas),Crossing.table_sound
-88,8527243,56885,Ozeran (this atlas),Crossing.table_sound
-90,6368221,106147,Ozeran (this atlas),Crossing.table_sound
-92,18131,349,Ozeran (this atlas),Crossing.table_sound
-94,116329,1441,Ozeran (this atlas),Crossing.table_sound
-96,281923,5774,Ozeran (this atlas),Crossing.table_sound
-98,32424533,196249,Ozeran (this atlas),Crossing.table_sound
-100,20706583,147387,Ozeran (this atlas),Crossing.table_sound
-102,1497161,24711,Ozeran (this atlas),Crossing.table_sound
-104,318299,3479,Ozeran (this atlas),Crossing.table_sound
-106,274837,2883,Ozeran (this atlas),Crossing.table_sound
-108,135403,3184,Ozeran (this atlas),Crossing.table_sound
-110,427327367,2370512,Ozeran (this atlas),Crossing.table_sound
-112,518179,5721,Ozeran (this atlas),Crossing.table_sound
-114,932567,16474,Ozeran (this atlas),Crossing.table_sound
-116,63763643,307073,Ozeran (this atlas),Crossing.table_sound
-118,161881,1871,Ozeran (this atlas),Crossing.table_sound
-120,831769,18851,Ozeran (this atlas),Crossing.table_sound
-122,1118081,9212,Ozeran (this atlas),Crossing.table_sound
-124,23899,424,Ozeran (this atlas),Crossing.table_sound
-126,2172853,38103,Ozeran (this atlas),Crossing.table_sound
+10,5206417,44636,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+12,5331581,68334,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+14,23819,490,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+16,342373,3386,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+18,142049,3309,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+20,1047701,11436,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+22,713389,6910,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+24,125687,2999,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+26,6053,164,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+28,37591,695,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+30,81047,2818,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+32,425879,4053,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+34,153499,1879,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+36,854443,14460,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+38,832709,7492,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+40,534007,6517,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+42,695369,14610,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+44,15263,325,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+46,72997,1019,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+48,180289,4012,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+50,677057,7938,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+52,2688979,20759,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+54,2159947,31592,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+56,8150929151,27320234,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+58,929113,8043,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+60,67919881,834769,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+62,73721,1014,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+64,29599,482,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+66,95947,2685,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+68,351053,3687,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+70,1399813,17511,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+72,3721901,50221,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+74,59399,851,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+76,216157,2461,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+78,2088419,33494,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+80,4789667,41552,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+82,624727,5711,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+84,1996345459,15308410,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+86,320303,3284,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+88,8527243,56885,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+90,6368221,106147,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+92,18131,349,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+94,116329,1441,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+96,281923,5774,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+98,32424533,196249,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+100,20706583,147387,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+102,1497161,24711,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+104,318299,3479,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+106,274837,2883,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+108,135403,3184,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+110,427327367,2370512,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+112,518179,5721,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+114,932567,16474,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+116,63763643,307073,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+118,161881,1871,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+120,831769,18851,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+122,1118081,9212,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+124,23899,424,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
+126,2172853,38103,Aiyash (https://oeis.org/A403210) and Ozeran (this atlas),Crossing.table_sound
 128,5672549,36036,Ozeran (this atlas),Crossing.table_sound
 130,594111979,3124489,Ozeran (this atlas),Crossing.table_sound
 132,93131,2622,Ozeran (this atlas),Crossing.table_sound

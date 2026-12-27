@@ -10,6 +10,7 @@ from io import StringIO
 from pathlib import Path
 from typing import NamedTuple
 
+OEIS = 'Aiyash (https://oeis.org/A403210) and Ozeran (this atlas)'
 EVIDENCE = Path(__file__).resolve().parents[1] / 'evidence'
 RESULTS = EVIDENCE / 'results.csv'
 KNOWN = EVIDENCE / 'known.csv'
@@ -39,7 +40,8 @@ def read_table(path=RESULTS, known=KNOWN):
     for d, status, p, k in csv.reader(data.decode('ascii').splitlines()[1:]):
         if status != 'crossing':
             raise ValueError(f'incomplete result for {d}')
-        rows.append(Row(int(d), int(p), int(k), 'Ozeran (this atlas)', 'Crossing.table_sound'))
+        source = OEIS if int(d) <= 126 else 'Ozeran (this atlas)'
+        rows.append(Row(int(d), int(p), int(k), source, 'Crossing.table_sound'))
     if [row.d for row in rows] != list(range(2, 1001, 2)):
         raise ValueError('unexpected gap order or coverage')
     output = StringIO()
