@@ -1,0 +1,379 @@
+\def\JournalEdition{0}
+\def\RecordNumber{25691849}
+\def\RunningTitle{First crossings for prime pairs}
+\def\PaperTitle{An atlas of first Hardy--Littlewood crossings\\for prime pairs at even gaps from 2 to 1000}
+\def\PaperPDFTitle{An atlas of first Hardy--Littlewood crossings for prime pairs at even gaps from 2 to 1000}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\input{series.tex}
+\date{27 December 2026}
+\renewcommand{\PaperKeywords}{Prime pairs, Skewes numbers, Chebyshev's bias, formal verification}
+\ifx\RecordNumber\empty
+  \renewcommand{\TitleLink}{\normalfont\small Zenodo DOI to be assigned}
+  \renewcommand{\AvailabilityLink}{\par\smallskip\noindent\textit{Zenodo DOI}\quad To be assigned\par}
+\fi
+
+\begin{document}
+\SeriesTitle{For the 500 even distances from 2 to 1000 we tabulate the first lower
+prime at which the pair count exceeds the Hardy--Littlewood estimate
+and the inclusive count there. Four values were known. To the best of
+our knowledge, 496 are new. We describe the Lean proofs. Fitting all 500
+entries and adjusting for the singular series and distance, we find
+the geometric mean crossing location is 2.237 times as
+large for distances congruent to 2 or 3 modulo 5 as for 1 or 4.
+A model based on Chebyshev's bias accounts for the direction of this
+contrast and gives a quantitative check at three fixed cutoffs.}
+
+\section{The question and the counting convention}\label{sec:intro}
+At distance 26, the pair $(6\,053,6\,079)$ brings the count to 164.
+The preceding pair, beginning at $6\,047$, leaves the count just below
+its estimate. The pair at $6\,053$ puts it above. At distance 954 the
+same event takes more than 400 million pairs. How far must we count,
+and what rules out a shorter excursion above the estimate early in the search?
+
+\subsection{Counting convention}
+For even $d>0$ and real $x\ge2$, define
+\begin{equation}\label{eq:count}
+ \pi_d(x)=\#\{p\le x:p\ \text{and}\ p+d\ \text{are prime}\}.
+\end{equation}
+The cutoff applies only to the smaller prime. Intervening
+primes are allowed. Thus $(3,13)$ counts at $x=3$ for $d=10$. With
+natural logarithms and products over distinct primes, put
+\begin{align}
+ \Ctp&=\prod_{r>2}\left(1-\frac{1}{(r-1)^2}\right),&
+ F_d&=\prod_{\substack{r\mid d\\r>2}}\frac{r-1}{r-2},&
+ C_d&=2\Ctp F_d,\label{eq:coefficient}\\
+ L(x)&=\int_2^x\frac{\dd t}{(\log t)^2},&
+ H_d(x)&=C_d L(x),&
+ D_d(x)&=\pi_d(x)-H_d(x).\label{eq:discrepancy}
+\end{align}
+Here $\Ctp$ is the twin-prime constant. The asymptotic conjecture
+$\pi_d(x)\sim H_d(x)$ motivates the comparison \cite{hl}. We ask for the
+least $p_d$ with $D_d(p_d)>0$, when it exists, and for $k_d=\pi_d(p_d)$.
+Equality does not count. The asymptotic conjecture alone would leave
+the sign of the remainder undetermined.
+
+Korevaar and te Riele \cite{ktr} study remainders averaged over distances.
+Funkhouser et al.\ \cite{fgss} seek the most frequent differences with
+\emph{both} primes bounded. Neither statistic identifies the first excess
+for a particular distance. The finite certifications here do not prove
+the Hardy--Littlewood conjecture.
+
+\section{The tables}\label{sec:tables}
+
+\begin{theorem}[First crossings]\label{thm:atlas}
+Table~\ref{atlas} on pp.~\pageref{atlas}--\pageref{lastpage} gives all 500
+triples $(d,p_d,k_d)$ in order, one for each even $d$ from 2 to 1000.
+For every such triple,
+\begin{equation}\label{claim}
+ \begin{gathered}
+ p_d,\ p_d+d\text{ prime},\qquad \pi_d(p_d)=k_d>H_d(p_d),\\
+ \pi_d(x)\le H_d(x)\qquad\text{for all real }2\le x<p_d .
+ \end{gathered}
+\end{equation}
+\end{theorem}
+
+Asterisks mark the four previously known
+values at $d=2,4,6,8$. The smallest $p_d$ is $6\,053$ at $d=26$ and the
+largest is $349\,018\,493\,647$ at $d=6$. Among the 496 new entries the
+largest is $87\,381\,199\,643$ at $d=954$, with $k_d=404\,299\,722$.
+Table~\ref{cumulative} includes all 500 distances. We make no assertion
+of a crossing at every even distance, or of any later sign change.
+
+\begin{table}[!ht]
+\centering
+\caption{Number of distances whose first crossing occurs by $x$.}\label{cumulative}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+$x$ & $10^4$ & $10^5$ & $10^6$ & $10^7$ & $10^8$ & $10^9$ & $10^{10}$ & $10^{11}$ & $10^{12}$\\
+\midrule
+All distances & 2 & 56 & 231 & 392 & 462 & 485 & 495 & 499 & 500\\
+Multiples of 3 & 0 & 4 & 45 & 112 & 144 & 157 & 163 & 165 & 166\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\AfterTable{\section}{Certification in Lean}\label{sec:formal}
+
+\begin{proof}[Proof of Theorem~\ref{thm:atlas}]
+The Lean 4.33.1 theorem \code{Crossing.table\_sound} covers only
+the 496 unstarred rows in Table~\ref{atlas}. For each it proves \eqref{claim}.
+It also proves that the first coordinates are exactly $10+2i$ for
+$0\le i<496$, in that order. This last check excludes omissions and
+duplicates. The theorem uses the infinite product and the real integral.
+
+The theorem \code{Crossing.controls\_sound} verifies \eqref{claim}
+for $d=2,4,8$. For $d=8$ this confirms the earlier result
+in \cite{eight}. The full Lean proof for $d=6$ is in \cite{six}.
+We did not replay that prefix here. The notes to Table~\ref{atlas}
+identify the theorems in both preprints.
+\end{proof}
+
+\subsection{From jumps to real cutoffs}
+A pair event is the smaller prime of a pair. For even $d>0$ the initial
+count at 2 is zero.
+
+\begin{proposition}[Reduction to pair events]\label{prop:events}
+Fix an even $d>0$. If $s$ is a pair event with $D_d(s)>0$ and
+$D_d(p)\le0$ at every earlier event $p$, then $D_d(x)\le0$ for every
+real $2\le x<s$.
+\end{proposition}
+\begin{proof}
+Fix $x\in[2,s)$. If there is no event at most $x$, then
+$D_d(x)=-H_d(x)\le0$. Otherwise let $q$ be the last event through $x$.
+Between events the count stays fixed while $H_d$ increases. Thus
+$\pi_d(x)=\pi_d(q)$ and $H_d(q)\le H_d(x)$, giving $D_d(x)\le D_d(q)\le0$.
+\end{proof}
+
+It therefore suffices to bound the rank at each earlier event and to certify the final strict
+inequality separately. Sampling the sign on a grid could miss a whole
+positive excursion.
+
+For example, the saved numerical intervals at distance 26 give
+\[
+ \begin{aligned}
+ -0.020748 &\le D_{26}(6\,047)\le -0.020747 && (k=163),\\
+  0.865279 &\le D_{26}(6\,053)\le  0.865280 && (k=164).
+ \end{aligned}
+\]
+These two intervals locate a sign change. Establishing its minimality
+also requires the earlier 162 events.
+
+\subsection{Two numerical searches}
+For $2\le a\le t\le b$ and $a<b$, we have two lower bounds for $H_d(t)$.
+\[
+ H_d(a)+\frac{C_d(t-a)}{\log^2 b},
+ \qquad
+ H_d(a)+\frac{H_d(b)-H_d(a)}{b-a}(t-a).
+\]
+The derivative $C_d/\log^2 t$ decreases, so integration gives the first
+bound and concavity the second. One search combined an intersected
+prime bitmap with the first line and directed MPFR rounding. The other
+combined a byte sieve with the secant and Arb intervals. A lower line
+above the final count throughout a block clears that block. Near the
+boundary the searches inspect individual events, using interval
+evaluation whenever the line alone is inconclusive. Both searches
+agreed on $(p_d,k_d)$ for all 496 new entries.
+
+The first search used an enclosure of $4\Ctp$ from \cite{six} and
+evaluated the change in $\operatorname{Ei}(\log x)-x/\log x$ at 128 bits.
+The second used a separate zeta-product enclosure and the primitive
+$-1/y+\log y+\sum_{j\ge1}y^j/(j(j+1)!)$ in $y=\log x$ at 224 bits.
+For a check on counts, all $13\,482$ common entries in Paul's
+fixed-level data \cite{paul} agreed with the first search, covering
+214 distances at 63 cutoffs through $10^{10}$.
+
+\subsection{What the certificate checks}
+The formal checker sieves blocks of $262\,144$ positions, allowing $d$
+extra positions for the upper members. Each lower member belongs to
+one block. At an event $a$ an integer lower bound $B(a)\le H_d(a)$ can
+cover several later ranks. A rank at $q\ge a$ with
+$k\le B(a)$ satisfies $k\le H_d(q)$ by monotonicity. The checker proves
+coverage for the entire prefix and uses an upper bound for $H_d(p_d)$
+at the terminal rank. For the four long prefixes each transition links
+the exact count and the remaining bound to the next part. No external
+checkpoint count enters as an assumption.
+
+\subsection{Trust boundary}
+The table theorem uses \code{propext}, \code{Classical.choice},
+\code{Quot.sound} and 31 native equalities. Four check coefficient
+computations, twelve check groups of rows, eleven check transitions
+and four check final intervals. Native evaluation requires trust in
+the compiler, evaluator, linked libraries and runtime. The certification
+covers \eqref{claim} and the list of gaps. The statistical comparisons
+below are separate calculations.
+
+\section{Patterns across distances}\label{sec:patterns}
+The analysis starts from all 500 entries, including the four starred rows.
+\subsection{The factor at three}
+For an odd prime $r$, the lower member normally avoids two residue
+classes, $0$ and $-d$. When $r\mid d$ they coincide. The ratio of the
+numbers of allowed classes is $(r-1)/(r-2)$, exactly the factor in $F_d$.
+For $r=3$ this doubles the coefficient. Ashfaque \cite{ash} illustrates
+the change by comparing $d=2$ and $6$ through $10^8$. That study concerns
+the discrepancy curves for those two distances.
+
+In the atlas, the 166 multiples of 3 have median $p_d=3\,779\,844$,
+compared with $719\,118$ for the other 334 distances. The geometric
+means differ by a factor of 5.38. To separate the contributions of
+the multiplier and distance, we fitted the following descriptive
+regression by least squares over all 500 rows, weighting them equally.
+\begin{equation}\label{fit}
+ \log p_d = 11.15834 + 2.60076\log F_d + 0.40541\log d + e_d .
+\end{equation}
+The coefficients are rounded here. The between-group difference of
+mean log locations is $1.68262$. The fitted multiplier contributes
+$1.79099$, the distance term $0.00539$ and the residual $-0.11376$.
+Thus the multiplier accounts for the broad delay among multiples of
+3, although the fit explains only $13.9\%$ of the total log variance.
+Changing $d$ changes both sides of the comparison. There is no
+pointwise ordering of crossings by $F_d$.
+
+A possible explanation for the delay is that a relative shortfall
+$\delta$ in the typical count costs $\delta H_d$ pairs. If fluctuations
+have scale $\sqrt{H_d}$, this is $\delta\sqrt{H_d}$ fluctuation units.
+Doubling $C_d$ then increases the shortfall in those units by $\sqrt2$.
+This heuristic assumes both the fluctuation scale and a comparable
+relative shortfall across distances.
+
+\subsection{A second contrast}
+For each odd prime $q$ let $R$ and $N$ denote the nonzero squares
+and nonsquares modulo $q$. Discard the distances divisible by $q$
+after fitting \eqref{fit}. Compare the adjusted locations by
+\begin{equation}\label{eq:ratio}
+ A_q=\exp(\bar e_N-\bar e_R).
+\end{equation}
+For $q=5$ there are 200 distances
+in each group. The adjusted geometric mean for $d\equiv2,3\bmod5$
+is $2.237$ times that for $d\equiv1,4\bmod5$. To the best of our
+knowledge, this contrast modulo 5 in first crossing locations has
+not previously been reported.
+
+\begin{table}[!ht]
+\centering
+\caption{Adjusted ratios and two-sided rank permutation probabilities.}\label{rank}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}r rr rr rr rr@{}}
+\toprule
+ & \multicolumn{2}{c}{Rows} & \multicolumn{2}{c}{All gaps}
+ & \multicolumn{2}{c}{$2\le d\le500$} & \multicolumn{2}{c}{$502\le d\le1000$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+$q$ & $R$ & $N$ & $A_q$ & $p$ & $A_q$ & $p$ & $A_q$ & $p$\\
+\midrule
+3  &167&167&0.831 &0.522 &1.080 &0.976  &0.640 &0.321\\
+5  &200&200&2.237 &$3.95\cdot10^{-6}$ &2.424 &0.00048 &2.065 &0.00252\\
+7  &215&214&0.768 &0.313 &0.745 &0.498  &0.791 &0.420\\
+11 &226&229&0.949 &0.587 &1.025 &0.823  &0.876 &0.591\\
+13 &231&231&1.787 &0.0148&1.882 &0.0450 &1.702 &0.124\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\noindent
+The rank statistic counts pairs of residuals for which the value in
+$N$ exceeds the value in $R$. Modulo 5 it is
+$U=25\,298$ out of $40\,000$. With fixed group sizes and exchangeable
+labels on the untied residuals, the exact two-sided Mann--Whitney
+permutation probability is $3.95\cdot10^{-6}$. The normal approximation
+with continuity correction gives $4.60\cdot10^{-6}$ for the same $U$.
+The contrast persists in both halves, each with 100 rows per group,
+using the same pooled fit. We detect no comparable separation at
+3, 7 or 11. For 13 the direction persists but the evidence weakens in
+the upper half. Its pooled probability also exceeds $0.05/5$.
+
+\subsection{What the test measures}
+The ratio $A_q$ describes the size of a contrast. The rank test
+measures how often one group lies above the other and limits the
+influence of very late crossings. A separate two-sided permutation
+test of the \emph{difference of mean log residuals} at 5 gave 990
+exceedances in $10^6$ draws, or $991/1\,000\,001\simeq0.000991$
+with the plus-one correction. The smaller probability in Table~\ref{rank}
+belongs to the rank statistic. Distance labels are arithmetic, different
+distances share primes and the analysis is exploratory. The permutation
+null is a reference distribution. Splitting the table checks
+stability within this sample.
+
+\subsection{Chebyshev's bias and allowed transitions}
+There is a reason to expect the direction seen at 5. In prime number
+races \cite{gm}, nonsquares can lead squares among individual primes.
+At a fixed cutoff $x$ let $n_j$ count primes up to $x$ in the class
+$j\bmod5$ for $j=1,2,3,4$. Set $n_0=0$ and $w_j=4n_j/\sum_i n_i$.
+For a nonzero shift $h=d\bmod5$, weight each allowed transition
+$j\to j+h$ by the product of the two marginal weights. This gives
+\begin{equation}\label{eq:weights}
+ M_h=\frac13\sum_{j\bmod5}w_j w_{j+h},\qquad M_{-h}=M_h .
+\end{equation}
+The normalization gives 1 at uniform weights. With $h=1$ the transitions
+are $1\to2$, $2\to3$, $3\to4$. With $h=2$ they are $1\to3$, $2\to4$,
+$4\to1$. The first list contains a nonsquare--nonsquare transition
+and the second a square--square transition. If squares have weight
+$1-\epsilon$ and nonsquares $1+\epsilon$, subtraction gives
+$M_1-M_2=4\epsilon/3$. For the numerical check we use all four actual
+weights, including the differences within each group.
+
+This distinction matters. Let $w_1=w_4=1-\epsilon$,
+$w_2=1+\epsilon+v$ and $w_3=1+\epsilon-v$. Then
+$3(M_1-M_2)=4\epsilon-v^2$. A lead for the nonsquares can coexist
+with the opposite sign for pairs if the lead is sufficiently uneven.
+
+\subsection{A check at fixed cutoffs}
+Compare $100(M_1/M_2-1)$ with
+$100(\bar Y_R/\bar Y_N-1)$ for $Y_d=\pi_d(x)/F_d$, averaging equally
+over distances in each group. The common factor $2\Ctp L(x)$ cancels.
+The order here is squares over nonsquares. More pairs in the former
+group could bring its crossings forward.
+
+\begin{table}[H]
+\centering
+\caption{Excess of normalized pairs for $d\equiv1,4$ over $2,3$ modulo 5.}\label{race}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+$x$ & $n_1$ & $n_2$ & $n_3$ & $n_4$ & Model & Observed\\
+\midrule
+$10^5$ & 2\,387 & 2\,412 & 2\,402 & 2\,390 & $0.52\%$ & $0.56\%$\\
+$10^6$ & 19\,617 & 19\,622 & 19\,665 & 19\,593 & $0.13\%$ & $0.09\%$\\
+$10^7$ & 166\,104 & 166\,212 & 166\,230 & 166\,032 & $0.06\%$ & $0.07\%$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\noindent
+For example, at $10^5$ the three allowed products of the $n_j$ sum
+to $17\,291\,848$ for shift 1 and $17\,203\,184$ for shift 2. Their
+ratio gives an excess of $0.515393\%$. The observed group means of
+$Y_d$ at this cutoff are $1\,226.900$ and $1\,220.069$, giving
+$0.559860\%$. These percentages refer to counts at the same cutoff,
+even for a distance whose first crossing was earlier.
+
+The observed counts include all pairs with lower member at most $x$.
+The product model uses the same cutoff for both marginal distributions,
+omits the exceptional prime 5 and neglects correlations beyond the
+local factor. Its agreement in sign and scale at three nested cutoffs
+is a check on the proposed mechanism. Marginal frequencies cannot by
+themselves predict a first passage time or derive the factor 2.237.
+
+\subsection{Other moduli}
+For an odd prime $q$ use weights with mean 1 on nonzero classes and
+divide the sum of products by $q-2$. The symmetry $M_h=M_{-h}$ still
+holds. For $q=3,7,11$, negation interchanges the squares and nonsquares,
+so their average model weights over nonzero shifts agree exactly.
+For $q=13$, negation preserves each group. Under equal weights within
+groups, the difference becomes $4\epsilon/11$, smaller than
+$4\epsilon/3$ at the same marginal bias. This describes the model
+and leaves the actual size of the prime race at each modulus open.
+
+\section{Reproducibility and availability}\label{sec:reproduce}
+
+The file \path{atlas.csv} gives all 500 rows with columns $d,p,k$,
+\code{source} and \code{proof}. The last two columns identify the
+source of each value and the corresponding Lean proof. The four
+starred rows have separate proofs as described in Section~\ref{sec:formal}.
+
+\AvailabilityLink
+
+\subsection{Verification}
+From the project root, \Command{python3 audit/atlas.py} assembles the
+table from the certified input and the four earlier results.
+\Command{python3 paper/verify.py} checks the printed triples
+against the inputs and the saved Lean declarations.
+The statistical comparisons are reproduced by
+\Command{uv run -{}-script theory/check.py}.
+
+For Table~\ref{race},
+\path{theory/check.py} combines saved counts for $d\ge10$ with counts
+at the three cutoffs for $d=2,4,6,8$, sieving through $x+8$.
+The marginal weights use individual primes only through $x$.
+The mean test uses NumPy PCG64 with seed 20261227, permuting the
+400 residuals in increasing distance order in $1\,000$ batches of $1\,000$.
+
+\medskip
+\noindent\textbf{AI assistance disclosure.} The author designed and directed
+this study, using OpenAI Codex for computation, proof development and
+drafting, and Claude for an independent numerical check. Claude recomputed
+all 496 new rows with a separate C++ program and obtained the same
+\path{results.csv}. A separate Codex session reviewed the calculations
+and the certificate checker.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\input{table.tex}
+\end{document}

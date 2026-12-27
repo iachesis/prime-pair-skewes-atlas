@@ -1,0 +1,152 @@
+% Shared preamble for the preprint and journal editions.
+% Compile main.tex with pdfLaTeX, BibTeX, then pdfLaTeX twice.
+\ifnum\JournalEdition=1
+  \documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+  \geometry{paper=a4paper,bindingoffset=0pt,hcentering,top=43mm,text={31pc,202mm}}
+\else
+  \documentclass[11pt,a4paper]{amsart}
+  \linespread{1.03}
+  \usepackage[hmargin=25mm,vmargin=25mm,footskip=27pt]{geometry}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{float,lmodern,amsmath,amssymb,array,booktabs,xurl,etoolbox}
+\usepackage[expansion=false]{microtype}
+\usepackage[bottom]{footmisc}
+\ifnum\JournalEdition=0
+  \usepackage[hidelinks]{hyperref}
+\fi
+\hypersetup{pdftitle={\PaperPDFTitle},pdfauthor={Oleksandr Ozeran},hidelinks}
+\pdfgentounicode=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+
+% Shared optical sizes and page composition.
+\raggedbottom
+\AtBeginDocument{%
+  \clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+  \brokenpenalty=5500 \predisplaypenalty=10000 \postdisplaypenalty=350
+  \interdisplaylinepenalty=10000
+  \doublehyphendemerits=50000 \finalhyphendemerits=100000
+  \parskip=0pt
+  \def\UrlBreaks{\do\/\do\.\do\_\do\-\do\#}
+  \def\UrlBigBreaks{\do\:}
+  \hyphenation{Hardy Littlewood Ozeran Lean PrimeGapsLib}
+  \setlength{\skip\footins}{10pt plus 3pt minus 2pt}
+  \tolerance=850
+  \emergencystretch=1.25em
+  \setlength{\textfloatsep}{13pt plus 4pt minus 3pt}
+  \setlength{\intextsep}{10pt plus 2pt minus 2pt}
+  \setlength{\abovedisplayskip}{9pt minus 4pt}
+  \setlength{\belowdisplayskip}{9pt minus 4pt}
+  \typeout{SERIES text width \the\textwidth, text height \the\textheight}}
+% Use one italic math design for script and nested script characters.
+\input{omllmm.fd}
+\DeclareFontShape{OML}{lmm}{m}{it}{<-8.5>lmmi8 <8.5-9.5>lmmi9
+  <9.5-11>lmmi10 <11->lmmi12}{}
+\ifnum\JournalEdition=0
+  \DeclareMathSizes{10}{10}{8}{6}
+\fi
+\ifnum\JournalEdition=1
+  \theoremstyle{thmstyleone}
+\fi
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\ifnum\JournalEdition=1
+  \theoremstyle{thmstyletwo}
+\else
+  \theoremstyle{remark}
+\fi
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\LiTwo}{\operatorname{Li}_2}
+\newcommand{\Ctp}{C_{\mathrm{tp}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\code}[1]{{\ifmmode\else\ifnum\JournalEdition=0 \small\fi\fi\texttt{#1}}}
+\newcommand{\PaperDOI}{10.5281/zenodo.\RecordNumber}
+\newcommand{\TitleLink}{\normalfont\small\href{https://doi.org/\PaperDOI}{https://doi.org/\PaperDOI}}
+\newcommand{\AvailabilityLink}{\par\smallskip\noindent\textit{Zenodo DOI}\quad
+  \href{https://doi.org/\PaperDOI}{\texttt{\PaperDOI}}\par}
+\newcommand{\AuthorContact}{ORCID: \href{https://orcid.org/0009-0007-6054-4228}{0009-0007-6054-4228}.
+  Correspondence: \href{mailto:oleksandr.ozeran@gmail.com}{oleksandr.ozeran@gmail.com}.}
+\newcommand{\PaperKeywords}{Prime pairs, Skewes numbers, interval arithmetic, formal verification, Lean}
+\AtBeginEnvironment{tabular*}{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.04}}
+\AtBeginEnvironment{table}{\setlength{\aboverulesep}{.5ex}\setlength{\belowrulesep}{.5ex}}
+\AtBeginEnvironment{quote}{\small\interlinepenalty=10000}
+\newenvironment{Declarations}[1]{%
+  \par\addvspace{.5\baselineskip}\noindent\begin{minipage}{\linewidth}%
+  #1\par\smallskip\small\raggedright\leftskip=1.5em\relax\noindent\ignorespaces
+}{\par\end{minipage}\par\addvspace{.5\baselineskip}}
+\newenvironment{Derivation}{\par\postdisplaypenalty=10000\relax}{\par}
+\newenvironment{Totals}{%
+  \ifnum\JournalEdition=1 \begin{table}[!ht]\else\begin{table}[H]\fi\centering\begin{minipage}{\linewidth}%
+}{\end{minipage}\end{table}}
+% When a heading immediately follows a table, count the space only once.
+\newcommand{\AfterTable}[1]{%
+  \par\ifnum\JournalEdition=1 \vspace{-17pt}\else\vspace{-9pt}\fi
+  #1}
+\newcommand{\Command}[1]{\mbox{\code{#1}}}
+
+\AtBeginDocument{\apptocmd{\thebibliography}
+  {\raggedright\interlinepenalty=10000\Urlmuskip=0mu\relax\ifnum\JournalEdition=0 \itemsep=3pt\relax\fi}
+  {}{\PackageError{series}{Bibliography layout}{} }}
+\newcommand{\PairDOI}[1]{\newline\RefDOI{#1}}
+\newcommand{\RefDOI}[1]{\mbox{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}}
+
+\makeatletter
+\ifnum\JournalEdition=1
+  % Each proposition is immediately followed by its proof.
+  \AfterEndEnvironment{proposition}{\par\vspace{-14pt}}
+  \renewcommand{\footnoterule}{\kern-5pt\hrule width .36\textwidth height .4pt\kern4.6pt}
+  \AtBeginDocument{\setlength{\bibsep}{13pt}}
+  \apptocmd{\normalsize}{
+    \rightskip=0pt plus 2.5pt}{}{}
+  \newcommand{\blpage}[1]{#1\@ifnextchar({\nobreak\space}{}}
+  \newcommand{\doiurl}[1]{\newline\RefDOI{#1}\@ifnextchar.{\relax}{\space}}
+  \renewcommand{\printabstract}{\vbox to 189pt{\@abstract\par\vfil}}
+  \g@addto@macro\auaddress{\TitleLink}
+  \patchcmd{\@maketitle}{\vskip21pt}{\vskip1pt}{}{\PackageError{series}{Title spacing}{}}
+  \patchcmd{\@maketitle}{\vskip24pt}{\vskip9pt}{}{\PackageError{series}{Abstract spacing}{}}
+  \patchcmd{\@maketitle}{\vskip24pt}{\vskip9pt}{}{\PackageError{series}{Abstract spacing}{}}
+  \patchcmd{\@maketitle}{\vskip36pt}{\vskip17pt}{}{\PackageError{series}{Heading spacing}{}}
+  \let\SeriesJournalHeader\@maketitle
+  \renewcommand{\@maketitle}{\vbox{\SeriesJournalHeader}}
+  \renewcommand{\Authorfont}{\normalfont\fontsize{12bp}{14.5bp}\selectfont\titraggedcenter}
+  \newcommand{\SeriesTitle}[1]{%
+    \title[\RunningTitle]{\PaperTitle}
+    \author{\fnm{Oleksandr} \sur{Ozeran}\textsuperscript{*}}
+    \abstract{\unboldmath #1}
+    \keywords{\PaperKeywords}
+    \begingroup\parskip=0pt\maketitle\endgroup
+    \begingroup
+      \renewcommand{\thefootnote}{\fnsymbol{footnote}}
+      \footnotetext[1]{\AuthorContact}
+    \endgroup}
+\else
+  \renewcommand{\section}{\@startsection{section}{1}%
+    \z@{14pt}{7pt}{\normalfont\scshape\centering}}
+  \renewcommand{\subsection}{\@startsection{subsection}{2}%
+    \z@{9pt}{-.5em}{\normalfont\bfseries}}
+  % amsplain places the note immediately before the page range. Set the
+  % range first, then the unbroken DOI on its own line.
+  \def\ProceedingsDOI#1,#2.#3.{\ignorespaces#2.#3,\newline\RefDOI{#1}.}
+  \patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@15\p@}{}{\PackageError{series}{Abstract spacing}{}}
+  \patchcmd{\@setauthors}{\@topsep30\p@}{\@topsep27\p@}{}{\PackageError{series}{Author spacing}{}}
+  \patchcmd{\abstract}{\leftmargin3pc}{\leftmargin2.5pc}{}{\PackageError{series}{Abstract margins}{}}
+  \renewcommand{\@settitle}{\begingroup\centering
+    \fontsize{16}{20}\selectfont\bfseries\PaperTitle\par\endgroup}
+  \long\def\@makecaption#1#2{%
+    \par\small\noindent\raggedright\textsc{#1.}\enspace#2\par\vskip4pt}
+  \patchcmd{\@setauthors}{\MakeUppercase{\authors}}%
+    {\MakeUppercase{\authors}\par\vskip4pt\TitleLink}{}%
+    {\PackageError{series}{Could not insert the DOI under the author}{}}
+  \title[\MakeUppercase{\RunningTitle}]{\PaperTitle}
+  \author[Oleksandr Ozeran]{Oleksandr Ozeran\textsuperscript{*}}
+  \thanks{\textsuperscript{*}\AuthorContact}
+  \date{26 December 2026}
+  \keywords{\PaperKeywords}
+  \newcommand{\SeriesTitle}[1]{%
+    \begin{abstract}\small #1\end{abstract}
+    \setbox\abstractbox=\vtop to 150pt{\unvbox\abstractbox\vfil}
+    \begingroup\parskip=0pt\maketitle\endgroup}
+\fi
+\makeatother

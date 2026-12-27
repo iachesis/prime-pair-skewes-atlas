@@ -1,0 +1,5 @@
+stream crossing,2,1369391,10744 crossing,4,5206837,33480 crossing,8,42743,640 open,6,5206837,66759
+boundary counts matched 120
+rejected gaps 0, 5, 1002
+window.py crossing,2,1369391,10744 crossing,4,5206837,33480 crossing,8,42743,640 open,6,5206837,66759
+rejected gaps 0, 5, 1002

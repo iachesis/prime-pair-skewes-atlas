@@ -1,0 +1,94 @@
+% Read the first three (integer) fields as text. The remaining fields are
+% provenance, including URLs, and are never interpreted as TeX.
+\newcommand{\AtlasHead}{$d$ & $p_d$ & $k_d$}
+\ExplSyntaxOn
+\ior_new:N \l_atlas_file_ior
+\seq_new:N \l_atlas_rows_seq
+\tl_new:N \l_atlas_body_tl
+% Group digits as strings. The largest primes exceed TeX's integer range.
+\cs_new:Npn \atlas_number:n #1
+  {
+    \int_compare:nNnTF { \tl_count:n {#1} } > {3}
+      {
+        \exp_args:Ne \atlas_number:n { \tl_range:nnn {#1} {1} {-4} }
+        \, \tl_range:nnn {#1} {-3} {-1}
+      }
+      {#1}
+  }
+\cs_new_protected:Npn \atlas_read:w #1,#2,#3,#4\q_stop
+  {
+    \seq_put_right:Nn \l_atlas_rows_seq
+      { #1 \int_compare:nNnT {#1} < {10} {\rlap{\textsuperscript{*}}}
+        & $\atlas_number:n {#2}$ & $\atlas_number:n {#3}$ }
+  }
+\ior_open:Nn \l_atlas_file_ior {../evidence/atlas.csv}
+\ior_str_get:NN \l_atlas_file_ior \l_tmpa_tl % header
+\ior_str_map_inline:Nn \l_atlas_file_ior { \atlas_read:w #1\q_stop }
+\ior_close:N \l_atlas_file_ior
+\int_compare:nNnF { \seq_count:N \l_atlas_rows_seq } = {500}
+  { \PackageError{atlas}{Expected~500~rows~in~atlas.csv}{} }
+\seq_put_right:Nn \l_atlas_rows_seq { & & } % one empty triple on the last line
+
+% Starting at entry #1, print #2 lines of three consecutive triples.
+\NewDocumentCommand{\AtlasRows}{mm}
+  {
+    \tl_clear:N \l_atlas_body_tl
+    \int_step_inline:nn {#2}
+      {
+        \tl_put_right:Nn \l_atlas_body_tl
+          {
+            \seq_item:Nn \l_atlas_rows_seq {#1 + 3*(##1-1)} &
+            \seq_item:Nn \l_atlas_rows_seq {#1 + 3*(##1-1) + 1} &
+            \seq_item:Nn \l_atlas_rows_seq {#1 + 3*(##1-1) + 2} \\
+          }
+        \int_compare:nNnT {##1} < {#2}
+          {
+            \int_compare:nNnT { \int_mod:nn {##1}{9} } = {0}
+              { \tl_put_right:Nn \l_atlas_body_tl { \addlinespace } }
+          }
+      }
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrr@{\hspace{1.8em}}rrr@{\hspace{1.8em}}rrr@{}}
+    \toprule
+    \AtlasHead & \AtlasHead & \AtlasHead \\
+    \midrule
+    \tl_use:N \l_atlas_body_tl
+    \bottomrule
+    \end{tabular*}
+  }
+\ExplSyntaxOff
+
+\newcommand{\gapnote}[2]{\smallskip\noindent\hangindent=3.4em
+  \makebox[3.4em][l]{$d=#1$\textsuperscript{*}}#2\par}
+\newcommand{\earlierproof}[1]{\newline
+  \code{Gap#1.gap#1\_first\_crossing\_with\_count} and
+  \code{Gap#1.gap#1\_first\_real\_crossing}.}
+
+\begin{table}[H]
+\centering
+\caption{First lower prime $p_d$ and inclusive count $k_d$ by even distance $d$ from 2 to 1000.
+Read each row from left to right. Asterisks mark the four previously known values.}\label{atlas}
+\AtlasRows{1}{23}
+\par\medskip
+\begin{minipage}{\linewidth}\small
+\gapnote{2}{Known from Wolf \cite{wolf} and T\'oth \cite{toth}. Verified here in Lean by \code{Crossing.controls\_sound}.}
+\gapnote{4}{Known from T\'oth \cite{toth}. Verified here in Lean by \code{Crossing.controls\_sound}.}
+\gapnote{6}{Ozeran \cite{six}, \RefDOI{10.5281/zenodo.25645790}, gives the full Lean proof. See also BlockSavvy \cite{block}.
+  \earlierproof{6}}
+\gapnote{8}{Ozeran \cite{eight}, \RefDOI{10.5281/zenodo.25645765}, gives the Lean proof. Verified again here in Lean.
+  \earlierproof{8}}
+\end{minipage}
+\end{table}
+
+\makeatletter
+\newcommand{\AtlasContinuation}[1]{%
+  \clearpage
+  \begin{table}[H]
+  \centering
+  \@makecaption{\tablename~\thetable}{First lower prime and inclusive count (continued). Read each row from left to right.}
+  \AtlasRows{#1}{48}
+  \end{table}}
+\makeatother
+\AtlasContinuation{70}
+\AtlasContinuation{214}
+\AtlasContinuation{358}
+\phantomsection\label{lastpage}

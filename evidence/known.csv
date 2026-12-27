@@ -1,0 +1,5 @@
+d,p,k,source,proof
+2,1369391,10744,Wolf (arXiv:0707.0980) and Tóth (arXiv:1910.02636),Crossing.controls_sound
+4,5206837,33480,Tóth (arXiv:1910.02636),Crossing.controls_sound
+6,349018493647,1416008996,Ozeran (10.5281/zenodo.25645790) and BlockSavvy (https://github.com/elder-plinius/V3R1T4S/pull/1244),10.5281/zenodo.25645790 (Gap6.gap6_first_crossing_with_count and Gap6.gap6_first_real_crossing)
+8,42743,640,Ozeran (10.5281/zenodo.25645765),10.5281/zenodo.25645765 (Gap8.gap8_first_crossing_with_count and Gap8.gap8_first_real_crossing) and Crossing.controls_sound

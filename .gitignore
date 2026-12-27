@@ -1,0 +1,13 @@
+.DS_Store
+.lake/
+.venv/
+__pycache__/
+*.pyc
+build/
+.build/
+scratch/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
